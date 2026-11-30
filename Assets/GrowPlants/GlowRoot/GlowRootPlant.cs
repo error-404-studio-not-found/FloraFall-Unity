@@ -28,18 +28,19 @@ public class GlowRootPlant : MonoBehaviour, IGrowablePlant, ICavernPlant
     public bool CanDie => candie;
     [SerializeField] private Light2D light;
     [SerializeField] private CircleCollider2D collider;
+    DruidGrowFramework DGF;
 
     private void Start()
     {
         animator = GetComponent<Animator>();
+        DGF = GameObject.FindGameObjectWithTag("Player").GetComponent<DruidGrowFramework>();
     }
 
     private void Update()
     {
         if (!litUp && glowdb == true && candie == true)
         {
-             litUp = false;
-            StartCoroutine(diecycle());
+            DGF.DeGrowPlant(transform);
         }
     }
 
@@ -68,8 +69,19 @@ public class GlowRootPlant : MonoBehaviour, IGrowablePlant, ICavernPlant
         glowdb = true;
         canGrow = false;
         yield return new WaitForSeconds(0.3f);
-        collider.enabled = true;
         light.enabled = true;
+        light.falloffIntensity = 1.0f;
+        float targetInt = 0.3f;
+        float t = 0;
+        collider.enabled = true;
+        while (t <= 1.5f)
+        {
+            light.falloffIntensity = Mathf.Lerp(light.falloffIntensity, targetInt, t / 1.5f);
+            t += Time.deltaTime;
+            yield return null;
+        }
+       
+        
         canGrow = true;
         candie = true;
     }
@@ -82,6 +94,15 @@ public class GlowRootPlant : MonoBehaviour, IGrowablePlant, ICavernPlant
         canGrow = false;
         light.enabled = false;
         yield return new WaitForSeconds(1.5f);
+        float targetInt = 1.0f;
+        float t = 0;
+        light.falloffIntensity = 0.3f;
+        while (t <= 1.5f)
+        {
+            light.falloffIntensity = Mathf.Lerp(light.falloffIntensity, targetInt, t / 1.5f);
+            t += Time.deltaTime;
+            yield return null;
+        }
         canGrow = true;
         glowdb = false;
     }

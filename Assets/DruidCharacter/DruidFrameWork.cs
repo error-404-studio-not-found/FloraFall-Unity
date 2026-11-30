@@ -218,7 +218,7 @@ public class DruidFrameWork : MonoBehaviour
                         }
                         else if (groundTag.collider.gameObject.CompareTag("Dirt"))
                         {
-                            ChangeParticleColours(new Color(33f, 24f, 13f));
+                            ChangeParticleColours(new Color(33f / 255f, 24f / 255f, 13f / 255f));
                         }
                     }
                 }
