@@ -65,6 +65,7 @@ TagManager:
   - HummingRock
   - Dirt
   - WoodBridge
+  - GlowRootCavernsPlant
   layers:
   - Default
   - TransparentFX
@@ -89,7 +90,7 @@ TagManager:
   - InvisibleBounds
   - ArenaWalls
   - ClimbingPos
-  - 
+  - LightColliders
   - 
   - 
   - 

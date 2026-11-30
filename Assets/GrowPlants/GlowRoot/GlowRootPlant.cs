@@ -2,11 +2,18 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-public class GlowRootPlant : MonoBehaviour, IGrowablePlant
+public class GlowRootPlant : MonoBehaviour, IGrowablePlant, ICavernPlant
 {
     private Animator animator;
     public bool glowdb = false;
     public bool candie = false;
+    private bool litUp = false;
+    public bool isLit => litUp;
+    public void setLit(bool isLit)
+    {
+        litUp = isLit;
+    }
+
     private int spirits = 1;
     public int spiritCost => spirits;
     public bool waterGrown = false;
@@ -20,16 +27,25 @@ public class GlowRootPlant : MonoBehaviour, IGrowablePlant
     public bool IsGrown => glowdb;
     public bool CanDie => candie;
     [SerializeField] private Light2D light;
+    [SerializeField] private CircleCollider2D collider;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
         animator = GetComponent<Animator>();
     }
 
+    private void Update()
+    {
+        if (!litUp && glowdb == true && candie == true)
+        {
+             litUp = false;
+            StartCoroutine(diecycle());
+        }
+    }
+
     public void Grow()
     {
-        if (glowdb == false && canGrow)
+        if (glowdb == false && canGrow && litUp)
         {
             StartCoroutine(GrowCycle());
         }
@@ -52,6 +68,7 @@ public class GlowRootPlant : MonoBehaviour, IGrowablePlant
         glowdb = true;
         canGrow = false;
         yield return new WaitForSeconds(0.3f);
+        collider.enabled = true;
         light.enabled = true;
         canGrow = true;
         candie = true;
@@ -60,6 +77,7 @@ public class GlowRootPlant : MonoBehaviour, IGrowablePlant
     private IEnumerator diecycle()
     {
         candie = false;
+        collider.enabled = false;
         animator.SetTrigger("Die");
         canGrow = false;
         light.enabled = false;

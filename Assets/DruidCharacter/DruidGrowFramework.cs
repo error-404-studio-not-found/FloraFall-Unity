@@ -117,6 +117,14 @@ public class DruidGrowFramework : MonoBehaviour
                     IGrowableEnemy enemy = hit.collider.GetComponent<IGrowableEnemy>();
                     IDamageAble damage = hit.collider.GetComponent<IDamageAble>();
                     IGrowablePlant plant = hit.collider.GetComponent<IGrowablePlant>();
+                    ICavernPlant cavern = hit.collider.GetComponent<ICavernPlant>();
+                    if (cavern != null )
+                    {
+                        if (!cavern.isLit)
+                        {
+                            return;
+                        }
+                    }
 
                     if ((plant != null && plant.WaterGrown == false && plant.CanGrow)|| (enemy != null && damage != null && !damage.Dead && !enemy.CantGrow))
                     {
@@ -162,6 +170,13 @@ public class DruidGrowFramework : MonoBehaviour
                     if (hit.collider != null)
                     {
                         IGrowablePlant plant = hit.collider.GetComponent<IGrowablePlant>();
+
+                        ICavernPlant cavern = hit.collider.GetComponent<ICavernPlant>();
+                        if (cavern != null)
+                        {
+                            if (!cavern.isLit) return;
+                        }
+
                         if (plant != null)
                         {
                             float distance = Vector2.Distance(druidtransform.position, hit.collider.transform.position);
