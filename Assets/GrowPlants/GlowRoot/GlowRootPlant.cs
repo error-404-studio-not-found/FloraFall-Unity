@@ -94,15 +94,16 @@ public class GlowRootPlant : MonoBehaviour, IGrowablePlant, ICavernPlant
         canGrow = false;
         light.enabled = false;
         yield return new WaitForSeconds(1.5f);
-        float targetInt = 1.0f;
-        float t = 0;
-        light.falloffIntensity = 0.3f;
-        while (t <= 1.5f)
-        {
-            light.falloffIntensity = Mathf.Lerp(light.falloffIntensity, targetInt, t / 1.5f);
-            t += Time.deltaTime;
-            yield return null;
-        }
+        //float targetInt = 1.0f;
+        //float t = 0;
+        //light.falloffIntensity = 0.3f;
+        //while (t <= 1.5f)
+        //{
+        //    light.falloffIntensity = Mathf.Lerp(light.falloffIntensity, targetInt, t / 1.5f);
+        //    t += Time.deltaTime;
+        //    yield return null;
+        //}
+       
         canGrow = true;
         glowdb = false;
     }

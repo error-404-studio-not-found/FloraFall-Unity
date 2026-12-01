@@ -79,8 +79,7 @@ public class MushroomPlant : MonoBehaviour, IGrowablePlant
         mushdb = true;
         yield return new WaitForSeconds(0.75f);
         candie = true;
-        canGrow = true
-            ;
+        canGrow = true;
         Collide.AddComponent<BoxCollider2D>();
         platform = Collide.GetComponent<BoxCollider2D>();
         platform.enabled = true;
