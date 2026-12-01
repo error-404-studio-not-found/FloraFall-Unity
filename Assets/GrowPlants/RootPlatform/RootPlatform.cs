@@ -67,12 +67,17 @@ public class RootPlatform : MonoBehaviour, IGrowablePlant, ICavernPlant
     {
         glowdb = true;
         canGrow = false;
+        animator.SetTrigger("Grow");
         yield return new WaitForSeconds(0.3f);
         light.enabled = true;
         light.falloffIntensity = 1.0f;
         float targetInt = 0.3f;
         float t = 0;
         collider.enabled = true;
+        Collide.AddComponent<BoxCollider2D>();
+        platform = Collide.GetComponent<BoxCollider2D>();
+        platform.enabled = true;
+        platform.usedByEffector = true;
         while (t <= 1.5f)
         {
             light.falloffIntensity = Mathf.Lerp(light.falloffIntensity, targetInt, t / 1.5f);
@@ -90,6 +95,7 @@ public class RootPlatform : MonoBehaviour, IGrowablePlant, ICavernPlant
         candie = false;
         collider.enabled = false;
         animator.SetTrigger("Die");
+        Destroy(platform);
         canGrow = false;
         light.enabled = false;
         yield return new WaitForSeconds(1.5f);
