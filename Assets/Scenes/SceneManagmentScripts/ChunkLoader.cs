@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Rendering.Universal;
+using Unity.VisualScripting;
 
 public class ChunkLoader : MonoBehaviour
 {
@@ -102,13 +103,28 @@ public class ChunkLoader : MonoBehaviour
      * This coroutine loads a chunk and unloads the previous one teleporting the player to the set spawn point in the doorscripts inspector
      */
 
-    public IEnumerator TeleportPlayer(Collider2D player, bool cellingDoor, float upwardsJumpForce, SceneField targetChunk, string targetSpawnID, bool startingFade)
+    public IEnumerator TeleportPlayer(Collider2D player, bool cellingDoor, float upwardsJumpForce, SceneField targetChunk, string targetSpawnID, bool startingFade, 
+        float lightAmount, bool isLantern)
     {
         DruidFrameWork.Transitioning = true;
         if (startingFade)
         {
             fade.SetTrigger("Start");
         }
+        var lantern = GameObject.Find("Lantern");
+        if (lantern && isLantern)
+        {
+            if (DruidFrameWork.hasLantern)
+            {
+                lantern.GetComponentInChildren<Collider2D>().enabled = true;
+                lantern.GetComponentInChildren<Light2D>().enabled = true;
+            }
+        } else
+        {
+            lantern.GetComponentInChildren<Collider2D>().enabled = false;
+            lantern.GetComponentInChildren<Light2D>().enabled = false;
+        }
+      
 
         DruidUI UI = player.GetComponent<DruidUI>();
         DruidFrameWork.canmove = false;
@@ -143,6 +159,8 @@ public class ChunkLoader : MonoBehaviour
 
         Transform spawnPoint = null;
         ppc.assetsPPU = 32;
+        Light2D globalLight = GameObject.Find("Global Light 2D").GetComponent<Light2D>();
+        globalLight.intensity = lightAmount;
         cam.orthographicSize = 4.5f;
         ppc.enabled = true;
         foreach (GameObject root in targetScene.GetRootGameObjects())
@@ -172,6 +190,7 @@ public class ChunkLoader : MonoBehaviour
         yield return new WaitForSeconds(0.75f);
         playerRig.gravityScale = 1;
         ppc.assetsPPU = 32;
+
         cam.orthographicSize = 4.5f;
         ppc.enabled = true;
         Debug.Log("FinishedSpawnm");

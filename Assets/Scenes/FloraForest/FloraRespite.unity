@@ -7573,7 +7573,7 @@ GameObject:
   m_Component:
   - component: {fileID: 299054497}
   m_Layer: 3
-  m_Name: Latern
+  m_Name: Lantern
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12518,7 +12518,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 791597481}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
   m_Name: 
@@ -42609,7 +42609,7 @@ CircleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1040048065}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -54994,6 +54994,8 @@ MonoBehaviour:
   interactDoor: 1
   cellingDoor: 0
   upwardsJumpForce: 3
+  globalLighting: 1
+  lanternDoor: 0
 --- !u!61 &1310053053
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -74390,6 +74392,8 @@ MonoBehaviour:
   interactDoor: 0
   cellingDoor: 0
   upwardsJumpForce: 3
+  globalLighting: 1
+  lanternDoor: 0
 --- !u!212 &1907236529
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -74560,6 +74564,8 @@ MonoBehaviour:
   interactDoor: 1
   cellingDoor: 0
   upwardsJumpForce: 3
+  globalLighting: 1
+  lanternDoor: 0
 --- !u!61 &1933657992
 BoxCollider2D:
   m_ObjectHideFlags: 0

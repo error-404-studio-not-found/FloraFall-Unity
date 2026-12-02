@@ -19,6 +19,9 @@ public class DruidFrameWork : MonoBehaviour
      * etc
      */
 
+    //---- LANTERN ----
+    public static bool hasLantern = true;
+
     // ---- MOVEMENT ----
     private Rigidbody2D druidrb;
 

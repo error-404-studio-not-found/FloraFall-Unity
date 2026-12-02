@@ -151,7 +151,7 @@ public class CliffCutscene : MonoBehaviour
         druidRig.constraints = RigidbodyConstraints2D.FreezeRotation;
         DF.ChangeParticleColours(new Color(20f / 255f, 77f / 255f, 1f / 255f, 1f));
         Collider2D playerCollider = player.GetComponent<Collider2D>();
-        StartCoroutine(ChunkLoader.Instance.TeleportPlayer(playerCollider, false, 0, endSceneToTp, "UpperSpawn", false));
+        StartCoroutine(ChunkLoader.Instance.TeleportPlayer(playerCollider, false, 0, endSceneToTp, "UpperSpawn", false, 1, false));
     }
 
     private IEnumerator CliffCutsceneRoutine()
