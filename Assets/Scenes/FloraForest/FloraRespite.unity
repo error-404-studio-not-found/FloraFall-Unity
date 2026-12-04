@@ -75467,26 +75467,6 @@ Tilemap:
   m_GameObject: {fileID: 2013693010}
   m_Enabled: 1
   m_Tiles:
-  - first: {x: 122, y: -89, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 5
-      m_TileSpriteIndex: 5
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 122, y: -88, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 5
-      m_TileSpriteIndex: 5
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
   - first: {x: 4, y: -19, z: 0}
     second:
       serializedVersion: 2
@@ -77449,7 +77429,7 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: ed0c1e264145040419c31ddd0b08d240, type: 2}
   - m_RefCount: 2
     m_Data: {fileID: 11400000, guid: 4a15cbb5b7f0f8941926fc303e06287a, type: 2}
-  - m_RefCount: 38
+  - m_RefCount: 36
     m_Data: {fileID: 11400000, guid: 6404ff811c6d838439072ae3b71b27f8, type: 2}
   - m_RefCount: 5
     m_Data: {fileID: 11400000, guid: 709845acd5c01d64a8677f7a7b618cca, type: 2}
@@ -77496,7 +77476,7 @@ Tilemap:
     m_Data: {fileID: -539297875, guid: 67a90d5f6e6b4944b819e49e119762d8, type: 3}
   - m_RefCount: 2
     m_Data: {fileID: -1056153716, guid: 67a90d5f6e6b4944b819e49e119762d8, type: 3}
-  - m_RefCount: 38
+  - m_RefCount: 36
     m_Data: {fileID: -684477436, guid: 67a90d5f6e6b4944b819e49e119762d8, type: 3}
   - m_RefCount: 5
     m_Data: {fileID: 8583183037438551253, guid: 67a90d5f6e6b4944b819e49e119762d8, type: 3}
@@ -77539,7 +77519,7 @@ Tilemap:
   - m_RefCount: 1
     m_Data: {fileID: -1678704099, guid: 67a90d5f6e6b4944b819e49e119762d8, type: 3}
   m_TileMatrixArray:
-  - m_RefCount: 197
+  - m_RefCount: 195
     m_Data:
       e00: 1
       e01: 0
@@ -77558,7 +77538,7 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 197
+  - m_RefCount: 195
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   - m_RefCount: 0
     m_Data: {r: 1e-45, g: 1e-45, b: 1e-45, a: 1e-45}
