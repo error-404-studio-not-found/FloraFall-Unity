@@ -33,7 +33,6 @@ public class CliffCutscene : MonoBehaviour
     [SerializeField] private int endPPU = 20;
     [SerializeField] private Transform firstCamLerpPos;
     private bool inEndCutscene = false;
-    private SpriteRenderer bossSprite;
     [SerializeField] private float holdDistance = 5f;
     private TextMeshProUGUI saveText;
     private GameObject player;
@@ -55,7 +54,6 @@ public class CliffCutscene : MonoBehaviour
             cliffMech = boss.GetComponent<CliffMech>();
             bossRig = boss.GetComponent<Rigidbody2D>();
             bossCollider = boss.GetComponent<BoxCollider2D>();
-            bossSprite = boss.GetComponent<SpriteRenderer>();
         }
         ppc = Camera.main.GetComponent<PixelPerfectCamera>();
     }
@@ -143,10 +141,13 @@ public class CliffCutscene : MonoBehaviour
             animator.ResetTrigger("Appear");
             animator.ResetTrigger("Die");
         }
+       
         druidUI.spirits = 5;
         druidAnimator.SetTrigger("WakeUp");
         DruidFrameWork.canmove = true;
         DruidFrameWork.canjump = false;
+        druidAnimator.ResetTrigger("Recover");
+        druidAnimator.ResetTrigger("StopClimbing");
         druidRig.constraints = RigidbodyConstraints2D.None;
         druidRig.constraints = RigidbodyConstraints2D.FreezeRotation;
         DF.ChangeParticleColours(new Color(20f / 255f, 77f / 255f, 1f / 255f, 1f));
@@ -156,6 +157,7 @@ public class CliffCutscene : MonoBehaviour
 
     private IEnumerator CliffCutsceneRoutine()
     {
+        druidUI.health = druidUI.MaxHealth;
         druidAnimator.SetTrigger("Reset");
 
         DGF.DeGrowAllPlants();
@@ -246,6 +248,11 @@ public class CliffCutscene : MonoBehaviour
             Camera.main.transform.position = new Vector3(newX, newY, currentCamPos.z);
 
             yield return null;
+        }
+        foreach (Animator animator in druidUI.healthAnimators)
+        {
+            animator.ResetTrigger("Appear");
+            animator.ResetTrigger("Die");
         }
         ppc.assetsPPU = 32;
         ppc.enabled = true;
