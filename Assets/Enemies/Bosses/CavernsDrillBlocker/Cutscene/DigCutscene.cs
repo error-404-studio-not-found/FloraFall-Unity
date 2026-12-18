@@ -25,6 +25,7 @@ public class DigCutscene : MonoBehaviour
     [SerializeField] private ParticleSystem digParticle;
     [SerializeField] private ParticleSystem digParticle2;
     private BoxCollider2D bossColision;
+    [SerializeField] private DrillBoss drillBossScript;
     private int endPPU = 30;
     
     void Start()
@@ -167,5 +168,7 @@ public class DigCutscene : MonoBehaviour
         druidRig.constraints = RigidbodyConstraints2D.None;
         druidRig.constraints = RigidbodyConstraints2D.FreezeRotation;
         DruidFrameWork.inCutscene = false;
+        yield return new WaitForSeconds(1);
+        drillBossScript.enabled = true;
     }
 }
